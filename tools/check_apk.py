@@ -30,10 +30,10 @@ MANIFEST_EXPECT = [
     "xposedmodname",
     "xposeddescription",
     "xposedminversion",
-    "com.honorwallet.gpay.lsp.root",
+    "io.github.sfour1977.honorwalletgpay.root",
     "com.hihonor.wallet",
-    "com.honorwallet.gpay.lsp.InfoActivity",
-    "com.honorwallet.gpay.lsp.RootCommandProvider",
+    "io.github.sfour1977.honorwalletgpay.InfoActivity",
+    "io.github.sfour1977.honorwalletgpay.RootCommandProvider",
 ]
 
 

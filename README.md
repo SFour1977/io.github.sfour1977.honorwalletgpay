@@ -5,9 +5,10 @@
 把 [mipay_gpay_lsp](https://github.com/MasterOfStar/mipay_gpay_lsp) 那套「在刷卡页塞一颗 Google Pay 按钮」的思路搬到**荣耀钱包**：
 双击电源键 → 荣耀钱包刷卡页 → 右下角多一颗 GPay 药丸按钮 → 点一下 = NFC 默认支付切到 Google + 拉起 Google Wallet 的 Quickdraw 刷卡页（锁屏下也直接出）。
 
-- 产物：`dist/honor_wallet_gpay_lsp_1.2.3.apk`（41,629 字节 / 40.7 KiB，versionCode 16）— 正式版
+- 包名：`io.github.sfour1977.honorwalletgpay`（`io.github.<GitHub 用户名>.*` 可直接通过 LSPosed 模块仓库的包名归属校验）
+- 产物：`dist/honorwalletgpay_1.3.0.apk`（41,629 字节 / 40.7 KiB，versionCode 17）— 正式版
 - 签名：APK Signature Scheme **v3**（RSA-2048，minSdk 30，所以不需要 v1/v2）
-- SHA-256：`4cdfe091d8465ec4a2ba0c5efde724fbf392499cd1fc8c6de4694400c6088a3e`
+- SHA-256：`8d96cbb2a31ce5efa02bb34d8030f1c0c3f94b8726c102a764c90a1870a38a3a`
 - 目标：荣耀钱包 `com.hihonor.wallet` + 系统框架 `android`；Android 12+（MagicOS 7 以上）
 - **环境要求：必须有 root**（KernelSU / Magisk + ZygiskNext + LSPosed）——LSPosed 模块没有 root 不会被加载，
   模块自身的 su 通道（`am start` / `settings put`）也靠它
@@ -15,6 +16,15 @@
 ---
 
 ## 0.1 更新日志
+
+**1.3.0（2026-12-25）** — 包名迁移，满足 LSPosed 模块仓库收录要求
+
+- 📦 模块包名 / applicationId 从 `com.honorwallet.gpay.lsp` 改为 `io.github.sfour1977.honorwalletgpay`：
+  `io.github.<用户名>.*` 可直接通过 LSPosed 的包名归属校验，旧 `com.*` 包名无法验证归属会被判 invalid。
+  Java 包名、`assets/xposed_init`、root 通道 authority `io.github.sfour1977.honorwalletgpay.root` 一并迁移，
+  按钮 / NFC 切换 / 拉起 Wallet / 跳过锁屏等**功能逻辑没有改动**（仅重命名，APK 大小不变）。
+- ⚠️ 签名密钥不变，但包名变了：装过 1.2.3 及更早版本的要**先卸载旧版**再装 1.3.0（不能覆盖安装），
+  装完在 LSPosed 里重新启用模块并勾选作用域（荣耀钱包 + 系统框架）。
 
 **1.2.3（2026-12-25）** — 修掉解锁失败死路 + 点击热路径减负
 
@@ -212,7 +222,8 @@
 
 ## 3. 安装
 
-1. 安装 Releases 里的 APK（或本地 `dist/honor_wallet_gpay_lsp_1.2.3.apk`）；
+1. 安装 Releases 里的 APK（或本地 `dist/honorwalletgpay_1.3.0.apk`）；
+   - **从旧版本升级**：先卸载旧版 `com.honorwallet.gpay.lsp`（1.2.3 及更早），再装 1.3.0——包名不同不能覆盖安装，装完要重新在 LSPosed 里启用并勾作用域；
 2. LSPosed 里启用本模块，作用域勾选 **荣耀钱包**（`com.hihonor.wallet`）和 **系统框架**（`android`）；
 3. 强行停止荣耀钱包（或重启手机）让它重新加载；
 4. 首次点按钮时会弹一次 **root 授权**——授权给「荣耀钱包 GPay」这个模块 App 本身（不是给钱包）。root 只用来干两件事：`am start` 拉起 Wallet、`settings put` 写 NFC 默认组件；
@@ -235,7 +246,7 @@
 ```
 荣耀钱包 · GPay 快捷按钮
 作者：白水加糖注汽 & 蓝色大肥鱼
-模块版本 v1.2.3（16）
+模块版本 v1.3.0（17）
 
 解锁后直接进入                       [开关]
 开启时，人脸识别成功直接跳转并进入。
@@ -390,7 +401,7 @@ gradlew assembleRelease
 ## 8. 目录
 
 ```
-app/src/main/java/com/honorwallet/gpay/lsp/
+app/src/main/java/io/github/sfour1977/honorwalletgpay/
   XposedInit.java            入口（assets/xposed_init 指向它）
   MainHook.java              按包名分发：钱包 / system_server
   WalletHooks.java           注入按钮、切 NFC、Activity 白名单

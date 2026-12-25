@@ -8,15 +8,15 @@ val ksPass = "honorwalletgpay"
 val ksAlias = "honorwalletgpay"
 
 android {
-    namespace = "com.honorwallet.gpay.lsp"
+    namespace = "io.github.sfour1977.honorwalletgpay"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.honorwallet.gpay.lsp"
+        applicationId = "io.github.sfour1977.honorwalletgpay"
         minSdk = 30
         targetSdk = 34
-        versionCode = 16
-        versionName = "1.2.3"
+        versionCode = 17
+        versionName = "1.3.0"
     }
 
     signingConfigs {

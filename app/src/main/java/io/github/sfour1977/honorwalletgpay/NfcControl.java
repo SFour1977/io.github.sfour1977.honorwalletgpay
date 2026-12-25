@@ -1,4 +1,4 @@
-package com.honorwallet.gpay.lsp;
+package io.github.sfour1977.honorwalletgpay;
 
 import android.content.ContentResolver;
 import android.content.Context;

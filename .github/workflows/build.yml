@@ -36,6 +36,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: honor-wallet-gpay-lsp-unsigned
+          name: honorwalletgpay-unsigned
           path: dist/*.apk
           if-no-files-found: error

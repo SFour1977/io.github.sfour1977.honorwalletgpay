@@ -1,4 +1,4 @@
-package com.honorwallet.gpay.lsp;
+package io.github.sfour1977.honorwalletgpay;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -28,7 +28,7 @@ import java.util.Map;
  */
 public final class Conf {
 
-    public static final String MODULE_PKG = "com.honorwallet.gpay.lsp";
+    public static final String MODULE_PKG = "io.github.sfour1977.honorwalletgpay";
     public static final String AUTHORITY = MODULE_PKG + ".root";
 
     /** 荣耀钱包（Honor Wallet）包名 */

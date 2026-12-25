@@ -36,7 +36,7 @@
 
         <!-- 模块信息页：荣耀钱包装没装、NFC 当前组件、候选刷卡页 -->
         <activity
-            android:name="com.honorwallet.gpay.lsp.InfoActivity"
+            android:name="io.github.sfour1977.honorwalletgpay.InfoActivity"
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@android:style/Theme.DeviceDefault.DayNight">
@@ -48,8 +48,8 @@
 
         <!-- root 通道：am start / settings put 由模块自己的 uid 执行 -->
         <provider
-            android:name="com.honorwallet.gpay.lsp.RootCommandProvider"
-            android:authorities="com.honorwallet.gpay.lsp.root"
+            android:name="io.github.sfour1977.honorwalletgpay.RootCommandProvider"
+            android:authorities="io.github.sfour1977.honorwalletgpay.root"
             android:directBootAware="true"
             android:exported="true" />
     </application>

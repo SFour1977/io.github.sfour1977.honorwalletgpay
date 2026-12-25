@@ -1,4 +1,4 @@
-package com.honorwallet.gpay.lsp;
+package io.github.sfour1977.honorwalletgpay;
 
 import android.content.ContentProvider;
 import android.content.ContentValues;
@@ -15,7 +15,7 @@ import android.os.Process;
  *
  * <p>hook 跑在荣耀钱包进程里，但 root 只授予模块自己的 uid（而不是整个钱包），
  * 所以需要 root 的动作（am start / settings put）都转到这里执行。钱包进程通过
- * {@code content://com.honorwallet.gpay.lsp.root} 调进来，调用方 uid 必须属于荣耀钱包。
+ * {@code content://io.github.sfour1977.honorwalletgpay.root} 调进来，调用方 uid 必须属于荣耀钱包。
  */
 public class RootCommandProvider extends ContentProvider {
 

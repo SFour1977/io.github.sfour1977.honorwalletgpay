@@ -24,7 +24,7 @@ TC = os.path.join(ROOT, "_toolchain")
 IS_WIN = os.name == "nt"
 EXE = ".exe" if IS_WIN else ""
 
-PKG = "com.honorwallet.gpay.lsp"
+PKG = "io.github.sfour1977.honorwalletgpay"
 MIN_SDK = "30"
 TARGET_SDK = "34"
 
@@ -35,7 +35,7 @@ KS_ALIAS = "honorwalletgpay"
 
 def read_version():
     """版本号只有一个来源：BuildInfo.java。"""
-    src = os.path.join(APP, "java", "com", "honorwallet", "gpay", "lsp", "BuildInfo.java")
+    src = os.path.join(APP, "java", "io", "github", "sfour1977", "honorwalletgpay", "BuildInfo.java")
     text = open(src, encoding="utf-8").read()
     name = re.search(r'VERSION_NAME\s*=\s*"([^"]+)"', text).group(1)
     code = re.search(r"VERSION_CODE\s*=\s*(\d+)", text).group(1)
@@ -171,7 +171,7 @@ def main():
     # 6) 对齐 + 签名
     aligned = os.path.join(BUILD, "aligned.apk")
     run([tc["zipalign"], "-f", "-p", "4", unsigned, aligned])
-    out_apk = os.path.join(DIST, "honor_wallet_gpay_lsp_%s.apk" % VERSION_NAME)
+    out_apk = os.path.join(DIST, "honorwalletgpay_%s.apk" % VERSION_NAME)
     if os.environ.get("UNSIGNED") == "1":
         shutil.copyfile(aligned, out_apk)
         print("\nUNSIGNED APK: %s (%.1f KiB)" % (out_apk, os.path.getsize(out_apk) / 1024.0))
