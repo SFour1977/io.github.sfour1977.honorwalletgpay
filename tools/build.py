@@ -70,6 +70,15 @@ def toolchain():
     missing = [k for k, v in tools.items() if not v]
     if missing:
         sys.exit("工具链缺失: %s\n先跑 python tools/fetch_toolchain.py" % ", ".join(missing))
+    if not IS_WIN:
+        # zipfile 解压不保留可执行位（Linux CI 上 aapt2 会 Permission denied），这里补上
+        for key in ("javac", "java", "keytool", "aapt2", "d8", "zipalign", "apksigner"):
+            path = tools[key]
+            if not os.access(path, os.X_OK):
+                try:
+                    os.chmod(path, 0o755)
+                except OSError:
+                    pass
     return tools
 
 

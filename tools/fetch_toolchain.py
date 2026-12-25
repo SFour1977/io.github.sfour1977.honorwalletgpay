@@ -130,7 +130,12 @@ def extract(archive, outdir):
             t.extractall(outdir)
     elif magic == b"PK":
         with zipfile.ZipFile(archive) as z:
-            z.extractall(outdir)
+            for info in z.infolist():
+                z.extract(info, outdir)
+                if os.name != "nt" and not info.is_dir():
+                    mode = (info.external_attr >> 16) & 0o777
+                    if mode:
+                        os.chmod(os.path.join(outdir, info.filename), mode)
     else:
         raise ValueError("不认识的压缩格式: %s (%r)" % (archive, magic))
     print("[ok  ] extract %s -> %s" % (os.path.basename(archive), outdir), flush=True)

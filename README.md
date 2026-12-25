@@ -8,7 +8,7 @@
 - 包名：`io.github.sfour1977.honorwalletgpay`（`io.github.<GitHub 用户名>.*` 可直接通过 LSPosed 模块仓库的包名归属校验）
 - 产物：`dist/honorwalletgpay_1.3.0.apk`（41,629 字节 / 40.7 KiB，versionCode 17）— 正式版
 - 签名：APK Signature Scheme **v3**（RSA-2048，minSdk 30，所以不需要 v1/v2）
-- SHA-256：`8d96cbb2a31ce5efa02bb34d8030f1c0c3f94b8726c102a764c90a1870a38a3a`
+- SHA-256：`ae7c4e6ca1c89316b2748caffaf24cac1f4618ca0fff7d30898080e6ef1c3c8c`
 - 目标：荣耀钱包 `com.hihonor.wallet` + 系统框架 `android`；Android 12+（MagicOS 7 以上）
 - **环境要求：必须有 root**（KernelSU / Magisk + ZygiskNext + LSPosed）——LSPosed 模块没有 root 不会被加载，
   模块自身的 su 通道（`am start` / `settings put`）也靠它
