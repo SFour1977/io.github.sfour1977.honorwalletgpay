@@ -122,12 +122,17 @@ def extract(archive, outdir):
         print("[skip] extract %s" % os.path.basename(archive), flush=True)
         return
     os.makedirs(outdir, exist_ok=True)
-    if archive.endswith(".tar.gz"):
-        with tarfile.open(archive) as t:
+    # 按文件头判断真实格式：Adoptium 的 linux/mac 下载地址不带扩展名，返回的其实是 .tar.gz
+    with open(archive, "rb") as f:
+        magic = f.read(2)
+    if magic == b"\x1f\x8b":
+        with tarfile.open(archive, "r:gz") as t:
             t.extractall(outdir)
-    else:
+    elif magic == b"PK":
         with zipfile.ZipFile(archive) as z:
             z.extractall(outdir)
+    else:
+        raise ValueError("不认识的压缩格式: %s (%r)" % (archive, magic))
     print("[ok  ] extract %s -> %s" % (os.path.basename(archive), outdir), flush=True)
 
 
