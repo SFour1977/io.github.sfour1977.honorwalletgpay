@@ -1,0 +1,27 @@
+# 构建产物
+_toolchain/
+build/
+dist/
+
+# 签名密钥：绝对不能提交！别人 clone 后构建会各自生成一把新密钥
+keystore/
+*.jks
+*.keystore
+*.p12
+
+# IDE / Gradle
+.idea/
+*.iml
+.gradle/
+local.properties
+captures/
+
+# 预览脚本的依赖
+node_modules/
+
+# 仅本地：LSPosed 提交/审核备忘，不随仓库公开
+docs/lsposed-submission.md
+
+# 系统
+.DS_Store
+Thumbs.db

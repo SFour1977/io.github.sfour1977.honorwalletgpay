@@ -1,0 +1,41 @@
+name: build
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*", "[0-9]*-*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # 工具链（JDK 17 + build-tools 34 + platform 34，约 300 MB）
+      - name: Fetch toolchain
+        run: python tools/fetch_toolchain.py
+
+      # CI 只验证「能编译通过 + 出包」：未签名 APK，正式签名在发布时用本地密钥完成
+      - name: Build unsigned APK
+        run: UNSIGNED=1 python tools/build.py --clean
+
+      - name: Show output
+        run: |
+          ls -l dist/
+          sha256sum dist/*.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: honor-wallet-gpay-lsp-unsigned
+          path: dist/*.apk
+          if-no-files-found: error
